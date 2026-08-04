@@ -15,7 +15,7 @@ import berry from "../assets/flavor-3.png";
 import hazelnut from "../assets/flavor-3.png";
 import pineapple from "../assets/flavor-3.png";
 
-export const WHATSAPP_NUMBER = "919876543210";
+export const WHATSAPP_NUMBER = "917263028064";
 
 export const flavors = [
   {

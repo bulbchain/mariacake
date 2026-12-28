@@ -7,7 +7,7 @@ import bakeryLifestyleImg from "../assets/images/cookie_lifestyle_editorial_1798
 import ragiChocImg from "../assets/images/cookie_ragi_choc_1798470107274.jpg";
 import jowarAlmondImg from "../assets/images/cookie_jowar_almond_1798470107732.jpg";
 
-export const WHATSAPP_NUMBER = "917263028064";
+export const WHATSAPP_NUMBER = "918643018008";
 
 export const HERO_MEDIA = {
   stack: heroCookieStack,

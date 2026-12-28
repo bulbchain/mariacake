@@ -17,53 +17,59 @@ export default function ShopFlavorCard({ flavor }) {
   };
 
   return (
-    <Link to={`/flavors/${flavor.slug}`} className="block h-full">
+    <Link to={`/flavors/${flavor.slug}`} className="group block h-full">
       <motion.article
-        whileHover={{ y: -6 }}
-        transition={{ duration: 0.25 }}
-        className="relative flex h-full flex-col overflow-visible rounded-[24px] border-[3px] border-[#3A2418] bg-[#FFF7EB] p-4 shadow-[6px_6px_0_#3A2418] sm:p-5"
+        whileHover={{ y: -5 }}
+        transition={{ duration: 0.22 }}
+        className="flex h-full flex-col rounded-[24px] border-[3px] border-[#3A2418] bg-white p-4 shadow-[5px_5px_0_#3A2418] sm:p-5"
       >
-        {flavor.badge && (
-          <div className="absolute -top-3 right-4 rounded-full border-[3px] border-[#3A2418] bg-[#FFD33D] px-3 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-[3px_3px_0_#3A2418] sm:-top-4 sm:right-5 sm:px-4 sm:py-1 sm:text-[11px]">
-            {flavor.badge}
-          </div>
-        )}
-
         <div
-          className="flex h-[150px] items-center justify-center overflow-hidden rounded-[20px] sm:h-[165px]"
+          className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px]"
           style={{ background: flavor.color }}
         >
-          <motion.img
-            whileHover={{ scale: 1.06 }}
-            transition={{ duration: 0.25 }}
+          <img
             src={flavor.image}
             alt={flavor.name}
-            className="h-[110px] w-auto object-contain drop-shadow-lg sm:h-[120px]"
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
 
-        <h2 className="mt-4 line-clamp-1 text-lg font-black uppercase leading-tight tracking-tight text-[#2D1C14] sm:text-xl">
+        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#6B5A4D]">
+          <span>{flavor.category}</span>
+          {flavor.badge && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-[#F97316]">{flavor.badge}</span>
+            </>
+          )}
+        </div>
+
+        <h2 className="mt-1 line-clamp-1 text-lg font-bold leading-snug text-[#2D1C14] sm:text-xl">
           {flavor.name}
         </h2>
 
-        <p className="mt-2 line-clamp-2 min-h-[40px] flex-1 text-sm leading-6 text-[#6B5A4D] sm:min-h-[48px] sm:text-[14px] sm:leading-6">
+        <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-6 text-[#5E4B3E]">
           {flavor.description}
         </p>
 
-        <div className="mt-4 flex items-end justify-between gap-2 sm:mt-5">
+        <div className="mt-4 flex items-end justify-between gap-2 border-t border-[#3A2418]/10 pt-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wide text-[#6B5A4D]">
-              {flavor.size}
-            </p>
-            <h3 className="text-2xl font-black leading-none text-[#FF6B2D] sm:text-3xl">
+            <p className="text-xs font-medium text-[#6B5A4D]">{flavor.size}</p>
+            <p className="text-2xl font-bold leading-none text-[#2D1C14] tabular-nums">
               ₹{flavor.price}
-            </h3>
+            </p>
           </div>
 
-          <motion.button
-            whileTap={{ scale: 0.95 }}
+          <button
+            type="button"
             onClick={handleAdd}
-            className="flex shrink-0 items-center gap-1.5 rounded-full border-[3px] border-[#3A2418] bg-[#FF6B2D] px-3 py-2 text-[11px] font-black uppercase tracking-wide text-white shadow-[4px_4px_0_#3A2418] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#3A2418] active:translate-y-[1px] active:shadow-none sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border-[2.5px] border-[#3A2418] px-4 py-2 text-xs font-bold shadow-[3px_3px_0_#3A2418] transition active:translate-y-[1px] active:shadow-none ${
+              added
+                ? "bg-[#3A2418] text-white"
+                : "bg-[#F97316] text-white hover:bg-[#ea660d]"
+            }`}
           >
             {added ? (
               <>
@@ -76,7 +82,7 @@ export default function ShopFlavorCard({ flavor }) {
                 Add
               </>
             )}
-          </motion.button>
+          </button>
         </div>
       </motion.article>
     </Link>

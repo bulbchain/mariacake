@@ -1,118 +1,91 @@
 import { ChevronRight } from "lucide-react";
-import heroPints from "../assets/hero-pints.png";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { HERO_MEDIA } from "../data/flavors";
+import { CookieSketch, OvenSteamSketch } from "./CookieSketches";
+
 export default function Hero() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+      <div className="hero-band relative overflow-hidden rounded-[28px] border-[3px] border-[#3A2418] px-6 py-10 shadow-[8px_8px_0_#3A2418] sm:px-10 md:px-14 md:py-14">
+        <div className="grid items-center gap-10 md:grid-cols-[1.12fr_0.88fr]">
+          {/* Left Copy Column */}
+          <motion.div
+            initial={{ opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-[#3A2418]">
+              <span>Maria&apos;s Cookie House</span>
+              <span aria-hidden="true">·</span>
+              <span>Baked after you order</span>
+            </p>
 
-    return(
-      
-        <section className="mx-auto max-w-6xl px-5 pt-24 ">
-        <div className="hero-band relative overflow-hidden rounded-2xl px-5 py-8 sm:px-8 md:px-14 md:py-16">
-          <div className="grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
-            <motion.div
-  initial={{ opacity: 0, x: -60 }}
-  animate={{ opacity: 1, x: 0 }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
->
-  <h1 className="cartoon-title text-3xl leading-tight uppercase sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
-    Making your
-    <br />
-    sweet dreams
-    <br />
-    come true.
-  </h1>
+            <h1 className="cartoon-title text-[2.7rem] leading-[0.95] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+              Warm cookies.
+              <br />
+              Gooey centers.
+              <br />
+              Pure crunch.
+            </h1>
 
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.3, duration: 0.7 }}
-    className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center"
-  >
-    <motion.div
-      whileHover={{ y: -4, scale: 1.03 }}
-      whileTap={{ scale: 0.96 }}
-    >
-      <Link
-        to="/flavors"
-        className="group inline-flex items-center gap-2 rounded-full border-[3px] border-black bg-white px-6 py-3 text-base font-black uppercase tracking-wide text-gray-900 shadow-[4px_4px_0_#000] transition-all duration-300 hover:shadow-[6px_6px_0_#000] sm:px-8 sm:py-4 sm:text-lg"
-      >
-        Scoop It Up
+            <p className="mt-6 max-w-md text-base font-medium leading-7 text-[#2D1C14]/90 sm:text-lg">
+              Never premade—every batch enters our oven only after your order is
+              placed, crafted with real brown butter, ancient millets, and zero
+              artificial flavors.
+            </p>
 
-        <ChevronRight
-          size={20}
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        />
-      </Link>
-    </motion.div>
-
-    <motion.p
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.6, duration: 0.7 }}
-      className="max-w-[18rem] text-[15px] font-semibold leading-7 tracking-[0.04em] text-gray-700"
-    >
-      Dive into a frozen paradise and let our ice cream take you to a land of
-      pure ecstasy.
-    </motion.p>
-  </motion.div>
-</motion.div>
-
-          {/* right div */}
-           
-            <motion.div
-                initial={{ opacity: 0, x: 80 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="mt-8 flex justify-center md:mt-0"
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/flavors"
+                  className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border-[3px] border-[#3A2418] bg-white px-7 py-3.5 text-base font-bold text-[#3A2418] shadow-[4px_4px_0_#3A2418] transition-all hover:bg-[#3A2418] hover:text-[#FFF8EB]"
                 >
-                <div
-                  className="
-                    relative
-                    h-[300px]
-                    w-full
-                    max-w-[300px]
-                    sm:h-[360px]
-                    sm:max-w-[320px]
-                    md:h-[420px]
-                    md:max-w-[340px]
-                    overflow-hidden
-                    rounded-[28px]
-                    border-[4px]
-                    border-black
-                    bg-[#f8cf62]
-                    shadow-[8px_8px_0_rgba(0,0,0,0.15)]
-                  "
-                >
+                  Shop Cookies
+                  <ChevronRight
+                    size={19}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+              </motion.div>
 
-                    {/* Decorative white doodles */}
-                    <div className="absolute right-6 top-5 space-y-2">
-                    <div className="h-1 w-8 rotate-45 rounded-full bg-white"></div>
-                    <div className="ml-3 h-1 w-5 rotate-45 rounded-full bg-white"></div>
-                    <div className="ml-1 h-1 w-6 rotate-45 rounded-full bg-white"></div>
-                    </div>
+              <Link
+                to="/box-builder"
+                className="inline-flex items-center whitespace-nowrap border-b-2 border-[#3A2418] pb-1 text-base font-bold text-[#3A2418] transition-colors hover:border-white hover:text-white"
+              >
+                Build a Custom Box (Up to 20% off)
+              </Link>
+            </div>
+          </motion.div>
 
-                        <motion.img
-                        src={heroPints}
-                        alt=""
-                        className="
-                        absolute
-                        left-1/2
-                        top-1/2
-                        w-[85%]
-                        -max-translate-y-1/2
-                        -translate-x-1/2
-                        -translate-y-1/2
-                        object-contain
-                        drop-shadow-[0_25px_20px_rgba(0,0,0,0.35)]
-                        "
-                        />
-                  
-                </div>
-            </motion.div>           
-            
-          </div>
+          {/* Right Cookie Stack Showcase */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex justify-center"
+          >
+            {/* Floating hand-drawn steam rising above the warm stack */}
+            <div className="pointer-events-none absolute -top-9 right-10 z-20 hidden sm:block">
+              <OvenSteamSketch className="h-14 w-20" />
+            </div>
+
+            {/* Hand-drawn bitten cookie doodle */}
+            <div className="pointer-events-none absolute -bottom-5 -left-2 z-20 sm:left-2">
+              <CookieSketch className="h-16 w-16 sm:h-20 sm:w-20" />
+            </div>
+
+            <div className="relative h-[340px] w-full max-w-[310px] overflow-hidden rounded-[28px] border-[4px] border-[#3A2418] bg-[#F8CF62] shadow-[10px_10px_0_#3A2418] sm:h-[400px] sm:max-w-[340px] md:h-[440px] md:max-w-[360px]">
+              <img
+                src={HERO_MEDIA.stack}
+                alt="Tall stack of thick sea salt chocolate chip cookies with melted dark chocolate pulls"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+          </motion.div>
         </div>
-      </section>
-    );
-
+      </div>
+    </section>
+  );
 }

@@ -1,39 +1,67 @@
-import pint1 from "../assets/pint-1.png";
+import { Flame, Leaf, ShieldCheck } from "lucide-react";
 
-import pint3 from "../assets/pint-3.png";
+const PROMISES = [
+  {
+    icon: Flame,
+    title: "Never Premade",
+    body: "We don't stock shelves or ship stale batches. Your cookies enter the oven only after your order is placed.",
+    bg: "#FFE2B5",
+  },
+  {
+    icon: Leaf,
+    title: "No Artificial Flavors",
+    body: "Zero synthetic essences, preservatives, or palm oil. Just real vanilla bean, crushed cardamom, cacao, and jaggery.",
+    bg: "#DCF5D5",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Rich Quality Ingredients",
+    body: "48-hour cultured brown butter, 70% Belgian dark chocolate, roasted nuts, and stone-ground ragi & jowar millets.",
+    bg: "#FEF08A",
+  },
+];
 
-import pint5 from "../assets/pint-5.png";
-
-
-export default function RawFlavorBanner() {
+export default function RawFlavor() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-8">
-        <div className="grid grid-cols-1 items-center gap-4 border-y-2 border-foreground/80 py-5 md:grid-cols-3 md:divide-x-2 md:divide-foreground/80">
-          <h2 className="font-display text-2xl font-black uppercase leading-none md:pr-6">
-            Types of
-            <br />
-            Raw Flavor
+    <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:px-8">
+      <div className="rounded-[26px] border-[3px] border-[#3A2418] bg-white p-6 shadow-[6px_6px_0_#3A2418] sm:p-8">
+        <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-xl font-bold text-[#2D1C14] sm:text-2xl">
+            Baked Fresh After You Order — Our Promise
           </h2>
-          <p className="text-sm text-muted-foreground md:px-6">
-            We improve flavor consistency, boost and balance taste profiles, and increase the
-            perception of creamy mouthfeel.
+          <p className="text-sm font-medium text-[#6B5A4D]">
+            Zero shelf storage · Straight from oven to box
           </p>
-          <div className="flex items-center gap-3 md:pl-6">
-            <div className="flex -space-x-2">
-              {[pint1, pint3, pint5].map((p, i) => (
-                <span
-                  key={i}
-                  className="grid h-9 w-9 place-items-center overflow-hidden rounded-full border-2 border-foreground bg-cream"
-                >
-                  <img src={p} alt="" aria-hidden loading="lazy" className="h-7 w-7 object-contain" />
-                </span>
-              ))}
-            </div>
-            <div className="rounded-full border-2 border-accent px-3 py-1 text-center">
-              <p className="font-display text-sm font-black leading-none">1800 +</p>
-              <p className="text-[10px] uppercase text-muted-foreground">Customer Reviews</p>
-            </div>
-          </div>
         </div>
-      </section>
-  );}
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-[#3A2418]/15">
+          {PROMISES.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className={`flex items-start gap-4 ${idx > 0 ? "md:pl-6" : ""}`}
+              >
+                <div
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-[#3A2418] text-[#3A2418]"
+                  style={{ backgroundColor: item.bg }}
+                  aria-hidden="true"
+                >
+                  <Icon size={22} />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[#2D1C14]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-[#5E4B3E]">
+                    {item.body}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

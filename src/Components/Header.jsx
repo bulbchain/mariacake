@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import {
   Search,
@@ -16,236 +16,320 @@ export default function Header() {
   const [hovered, setHovered] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileFlavorsOpen, setMobileFlavorsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const inputRef = useRef(null);
+  const navigate = useNavigate();
   const { count } = useCart();
 
   const navItems = [
-    { name: "Shop", href: "/flavors" },
-    { name: "Flavors", href: "/flavors", dropdown: true },
+    { name: "Cookies", href: "/flavors", dropdown: true },
+    { name: "Box Builder", href: "/box-builder" },
     { name: "Cart", href: "/cart" },
   ];
 
-  const flavors = flavorList.slice(0, 8);
+  const featuredCookies = flavorList.slice(0, 6);
+
+  const searchResults = searchQuery.trim()
+    ? flavorList.filter((item) => {
+        const q = searchQuery.toLowerCase();
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q)
+        );
+      })
+    : featuredCookies;
+
+  useEffect(() => {
+    if (searchOpen && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [searchOpen]);
+
+  const handleSelectResult = (slug) => {
+    setSearchOpen(false);
+    setSearchQuery("");
+    navigate(`/flavors/${slug}`);
+  };
 
   return (
-    <motion.nav
-      initial={{ y: -80, opacity: 0 }}
+    <motion.header
+      initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-[#FFF8EB]/90 backdrop-blur-lg border-b-2 border-[#3A2418]/10"
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-0 left-0 right-0 z-50 border-b-2 border-[#3A2418]/15 bg-[#FFF8EB]/95 backdrop-blur-md"
     >
-      <div className="flex items-center justify-between px-4 py-2 md:px-8 md:py-4">
-        {/* Logo */}
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3 md:px-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <Link
+          to="/"
+          className="whitespace-nowrap shrink-0 font-['Luckiest_Guy'] text-2xl tracking-wider text-[#3A2418] transition-transform hover:scale-[1.03] md:text-3xl"
         >
-          <Link to="/">
-            <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-gray-900">
-              Maria's
-            </h1>
+          Maria&apos;s
+        </Link>
 
-            <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.25em] text-gray-700">
-              Cakes & Bakes
-            </p>
-          </Link>
-        </motion.div>
-
-        {/* Navigation */}
-        <div className="hidden md:flex items-center gap-10">
+        {/* Zone 2: Clean single-line Navigation */}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {navItems.map((item) => (
-            <motion.div
+            <div
               key={item.name}
               className="relative"
-              onHoverStart={() => setHovered(item.name)}
-              onHoverEnd={() => setHovered(null)}
+              onMouseEnter={() => setHovered(item.name)}
+              onMouseLeave={() => setHovered(null)}
             >
               <Link
                 to={item.href}
-                className="flex items-center gap-1 text-[15px] font-black uppercase tracking-wide text-gray-900 transition-colors duration-300 hover:text-amber-600"
+                className="flex items-center gap-1 whitespace-nowrap shrink-0 text-[15px] font-semibold tracking-wide text-[#3A2418] transition-colors hover:text-[#F97316]"
               >
                 {item.name}
-
                 {item.dropdown && (
-                  <motion.div
-                    animate={{
-                      rotate: hovered === item.name ? 180 : 0,
-                    }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <ChevronDown size={16} />
-                  </motion.div>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      hovered === item.name ? "rotate-180" : ""
+                    }`}
+                  />
                 )}
               </Link>
 
               {hovered === item.name && (
                 <motion.div
-                  layoutId="navbar-indicator"
-                  className="absolute -bottom-2 left-0 right-0 h-[2px] rounded-full bg-amber-500"
+                  layoutId="navbar-underline"
+                  className="absolute -bottom-1.5 left-0 right-0 h-[2.5px] rounded-full bg-[#F97316]"
                 />
               )}
 
-              {/* Dropdown */}
               <AnimatePresence>
                 {item.dropdown && hovered === item.name && (
                   <motion.div
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 15 }}
-                    transition={{ duration: 0.25 }}
-                    className="absolute left-1/2 top-10 z-50 w-56 -translate-x-1/2 rounded-2xl border border-gray-200 bg-white p-3 shadow-2xl"
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.18 }}
+                    className="absolute left-1/2 top-9 z-50 w-64 -translate-x-1/2 rounded-2xl border-[3px] border-[#3A2418] bg-[#FFF8EB] p-2.5 shadow-[6px_6px_0_#3A2418]"
                   >
-                    {flavors.map((flavor) => (
-                      <motion.div
-                        key={flavor.slug}
-                        whileHover={{ x: 8 }}
+                    {featuredCookies.map((cookie) => (
+                      <Link
+                        key={cookie.slug}
+                        to={`/flavors/${cookie.slug}`}
+                        onClick={() => setHovered(null)}
+                        className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-semibold text-[#3A2418] transition-colors hover:bg-[#FFE2B5]"
                       >
-                        <Link
-                          to={`/flavors/${flavor.slug}`}
-                          className="block rounded-xl px-4 py-3 text-sm font-black uppercase tracking-wide text-gray-800 transition-all duration-300 hover:bg-amber-100 hover:text-amber-600"
-                        >
-                          {flavor.name}
-                        </Link>
-                      </motion.div>
+                        <img
+                          src={cookie.image}
+                          alt={cookie.name}
+                          className="h-9 w-9 shrink-0 rounded-lg border border-[#3A2418]/20 object-cover"
+                        />
+                        <span className="truncate">{cookie.name}</span>
+                      </Link>
                     ))}
+                    <Link
+                      to="/flavors"
+                      onClick={() => setHovered(null)}
+                      className="mt-1 flex items-center justify-between rounded-xl border-t border-[#3A2418]/10 px-3 pt-2.5 pb-1 text-xs font-bold uppercase tracking-wide text-[#F97316] hover:text-[#3A2418]"
+                    >
+                      View all 16 cookies
+                      <ChevronRight size={14} />
+                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
           ))}
-        </div>
+        </nav>
 
-        {/* Right Side */}
-        <div className="hidden md:flex items-center gap-5">
-          <motion.div
-            whileHover={{ scale: 1.15, rotate: 8 }}
-            whileTap={{ scale: 0.9 }}
+        {/* Zone 3: Search + Bag + Primary CTA */}
+        <div className="hidden items-center gap-3 shrink-0 md:flex">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((v) => !v)}
+            aria-label="Search cookies"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] bg-white text-[#3A2418] transition hover:bg-[#FACC15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
           >
-            <Search
-              className="cursor-pointer text-gray-800"
-              size={20}
+            {searchOpen ? <X size={18} /> : <Search size={18} />}
+          </button>
+
+          <Link
+            to="/cart"
+            aria-label={`Shopping bag with ${count} items`}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] bg-white text-[#3A2418] shadow-[3px_3px_0_#3A2418] transition hover:bg-[#FACC15]"
+          >
+            <ShoppingBag size={18} />
+            {count > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full border border-[#3A2418] bg-[#F97316] px-1 text-[11px] font-bold text-white tabular-nums">
+                {count}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            to="/flavors"
+            className="group inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border-[2.5px] border-[#3A2418] bg-[#F97316] px-5 py-2 text-sm font-bold text-white shadow-[3px_3px_0_#3A2418] transition hover:-translate-y-0.5 hover:bg-[#ea660d] hover:shadow-[4px_4px_0_#3A2418]"
+          >
+            Order Now
+            <ChevronRight
+              size={16}
+              className="transition-transform group-hover:translate-x-0.5"
             />
-          </motion.div>
-
-          <motion.div
-            whileHover={{ scale: 1.15, rotate: 8 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            <Link
-              to="/cart"
-              className="relative flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-black bg-white shadow-[4px_4px_0_#000] transition hover:bg-amber-400 "
-            >
-              <ShoppingBag />
-              {
-                count > 0 &&
-                <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-xs font-black text-white" >
-                  {count}
-                </span> 
-              }
-
-            </Link>
-
-          </motion.div>
-
-          <motion.div
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <Link
-              to="/flavors"
-              className="group inline-flex items-center gap-2 rounded-full border-[3px] border-black bg-white px-7 py-3 text-sm font-black uppercase tracking-wide text-gray-900 shadow-[4px_4px_0_#000] transition-all duration-300 hover:-translate-y-1 hover:bg-amber-400 hover:shadow-[6px_6px_0_#000] active:translate-y-0 active:shadow-[3px_3px_0_#000]"
-            >
-              Order Now
-              <ChevronRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-          </motion.div>
+          </Link>
         </div>
 
-          {/* Mobile Right Side */}
-          <div className="flex items-center gap-1.5 md:hidden">
-             <Search size={18} />
-            {/* Cart */}
-            <Link
-              to="/cart"
-              className="relative flex h-9 w-9 items-center justify-center rounded-full border-[2px] border-black bg-white shadow-[2px_2px_0_#000]"
-            >
-              <ShoppingBag size={17} />
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen((v) => !v);
+              setMobileMenuOpen(false);
+            }}
+            aria-label="Search cookies"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] bg-white text-[#3A2418]"
+          >
+            {searchOpen ? <X size={18} /> : <Search size={18} />}
+          </button>
 
-              {count > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-black text-white">
-                  {count}
-                </span>
+          <Link
+            to="/cart"
+            aria-label={`Shopping bag with ${count} items`}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] bg-white text-[#3A2418] shadow-[2px_2px_0_#3A2418]"
+          >
+            <ShoppingBag size={18} />
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full border border-[#3A2418] bg-[#F97316] px-1 text-[10px] font-bold text-white tabular-nums">
+                {count}
+              </span>
+            )}
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen((v) => !v);
+              setSearchOpen(false);
+            }}
+            aria-label="Toggle menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] bg-white text-[#3A2418] shadow-[2px_2px_0_#3A2418]"
+          >
+            {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Live Slide-Down Cookie Search Panel */}
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="border-t-2 border-[#3A2418]/15 bg-[#FFF8EB] px-4 py-4 shadow-lg md:px-8"
+          >
+            <div className="mx-auto max-w-3xl">
+              <div className="flex items-center gap-3 rounded-2xl border-[2.5px] border-[#3A2418] bg-white px-4 py-2.5 shadow-[4px_4px_0_#3A2418]">
+                <Search size={18} className="shrink-0 text-[#6B5A4D]" />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search chocolate chunk, red velvet, pistachio, biscoff..."
+                  className="w-full bg-transparent text-sm font-medium text-[#2D1C14] outline-none placeholder:text-[#8E7A6B]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="text-xs font-semibold text-[#F97316] hover:underline"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              {searchResults.length === 0 ? (
+                <p className="mt-4 text-center text-sm font-medium text-[#6B5A4D]">
+                  No cookies match &ldquo;{searchQuery}&rdquo;. Try another flavor!
+                </p>
+              ) : (
+                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {searchResults.slice(0, 6).map((cookie) => (
+                    <button
+                      type="button"
+                      key={cookie.id}
+                      onClick={() => handleSelectResult(cookie.slug)}
+                      className="flex items-center gap-3 rounded-xl border border-[#3A2418]/15 bg-white p-2 text-left transition hover:border-[#3A2418] hover:bg-[#FFE8C2]"
+                    >
+                      <img
+                        src={cookie.image}
+                        alt={cookie.name}
+                        className="h-12 w-12 shrink-0 rounded-lg object-cover"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold text-[#2D1C14]">
+                          {cookie.name}
+                        </p>
+                        <p className="text-xs text-[#6B5A4D]">
+                          {cookie.category} ·{" "}
+                          <span className="font-semibold text-[#F97316] tabular-nums">
+                            ₹{cookie.price}
+                          </span>
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
               )}
-            </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            {/* Hamburger */}
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border-[2px] border-black bg-white shadow-[2px_2px_0_#000]"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </motion.button>
-          </div>
-
-          </div>
-
+      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden border-t bg-white md:hidden"
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t-2 border-[#3A2418]/15 bg-[#FFF8EB] md:hidden"
           >
             <div className="flex flex-col px-5 py-4">
-
               {navItems.map((item) => (
-                <div key={item.name}>
+                <div key={item.name} className="border-b border-[#3A2418]/10 last:border-b-0">
                   {item.dropdown ? (
                     <>
                       <button
-                        onClick={() =>
-                          setMobileFlavorsOpen(!mobileFlavorsOpen)
-                        }
-                        className="flex w-full items-center justify-between py-3 font-medium"
+                        type="button"
+                        onClick={() => setMobileFlavorsOpen((v) => !v)}
+                        className="flex w-full items-center justify-between py-3 text-base font-bold text-[#3A2418]"
                       >
                         {item.name}
-
-                        <motion.div
-                          animate={{
-                            rotate: mobileFlavorsOpen ? 180 : 0,
-                          }}
-                        >
-                          <ChevronDown size={18} />
-                        </motion.div>
+                        <ChevronDown
+                          size={18}
+                          className={`transition-transform ${
+                            mobileFlavorsOpen ? "rotate-180" : ""
+                          }`}
+                        />
                       </button>
-
                       <AnimatePresence>
                         {mobileFlavorsOpen && (
                           <motion.div
                             initial={{ opacity: 0, height: 0 }}
-                            animate={{
-                              opacity: 1,
-                              height: "auto",
-                            }}
-                            exit={{
-                              opacity: 0,
-                              height: 0,
-                            }}
-                            className="ml-4 overflow-hidden"
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="ml-2 space-y-1 overflow-hidden pb-3"
                           >
-                            {flavors.map((flavor) => (
+                            {featuredCookies.map((cookie) => (
                               <Link
-                                key={flavor.slug}
-                                to={`/flavors/${flavor.slug}`}
-                                className="block py-2 text-gray-700 font-black uppercase tracking-wide"
+                                key={cookie.slug}
+                                to={`/flavors/${cookie.slug}`}
                                 onClick={() => setMobileMenuOpen(false)}
+                                className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#5A4435] hover:bg-[#FFE2B5]"
                               >
-                                {flavor.name}
+                                {cookie.name}
                               </Link>
                             ))}
                           </motion.div>
@@ -255,8 +339,8 @@ export default function Header() {
                   ) : (
                     <Link
                       to={item.href}
-                      className="block py-3 font-medium"
                       onClick={() => setMobileMenuOpen(false)}
+                      className="block py-3 text-base font-bold text-[#3A2418]"
                     >
                       {item.name}
                     </Link>
@@ -264,27 +348,18 @@ export default function Header() {
                 </div>
               ))}
 
-              <motion.div
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                className="mt-6"
+              <Link
+                to="/flavors"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-full border-[3px] border-[#3A2418] bg-[#F97316] py-3 text-sm font-bold text-white shadow-[4px_4px_0_#3A2418]"
               >
-                <Link
-                  to="/flavors"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="group flex w-full items-center justify-center gap-2 rounded-full border-[3px] border-black bg-white py-3 font-black uppercase tracking-wide text-gray-900 shadow-[4px_4px_0_#000] transition-all duration-300 hover:bg-amber-400 hover:shadow-[6px_6px_0_#000]"
-                >
-                  Order Now
-                  <ChevronRight
-                    size={18}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </Link>
-              </motion.div>
+                Order Cookies
+                <ChevronRight size={18} />
+              </Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   );
 }

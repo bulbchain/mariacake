@@ -2,21 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
 /* Theme Variables */
 :root {
   --tangerine: #f97316;
   --sunshine: #facc15;
+  --cocoa: #3a2418;
+  --cream: #fff8eb;
 
   --gradient-hero: linear-gradient(
-    160deg,
+    158deg,
     var(--tangerine) 0%,
-    var(--tangerine) 42%,
-    var(--sunshine) 43%,
+    var(--tangerine) 44%,
+    var(--sunshine) 44.3%,
     var(--sunshine) 100%
   );
 
-  --shadow-card: 0 10px 30px -14px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 12px 32px -14px rgba(58, 36, 24, 0.28);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply bg-[#FFF8EB] text-[#2D1C14];
+    font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
 @layer utilities {
@@ -24,58 +40,76 @@
     background: var(--gradient-hero);
     box-shadow: var(--shadow-card);
   }
-}
 
-/* Marquee Animation */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+  .sticker {
+    border: 3px solid #3a2418;
+    box-shadow: 6px 6px 0 #3a2418;
   }
 
-  to {
-    transform: translateX(-50%);
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px #3a2418;
+  }
+
+  .pattern-arcs {
+    background-image: repeating-radial-gradient(
+      circle at 20% 110%,
+      rgba(58, 36, 24, 0.1) 0 2px,
+      transparent 2px 22px
+    );
+  }
+
+  .pattern-rays {
+    background-image: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 255, 255, 0.34) 0deg 7deg,
+      transparent 7deg 14deg
+    );
+  }
+
+  .pattern-grid {
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        rgba(58, 36, 24, 0.08) 0 2px,
+        transparent 2px 26px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(58, 36, 24, 0.08) 0 2px,
+        transparent 2px 26px
+      );
+  }
+
+  .pattern-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.34) 0 8px,
+      transparent 8px 20px
+    );
   }
 }
 
-.marquee-track {
-  animation: marquee 24s linear infinite;
-}
-
-.cartoon-title {
-  font-family: "Luckiest Guy", cursive;
-  color: white;
-  -webkit-text-stroke: 3px #222;
-  text-shadow:
-    4px 4px 0 #222,
-    6px 6px 8px rgba(0,0,0,.25);
-
-  letter-spacing: 2px;
-  line-height: 0.95;
-}
-
-.cartoon-button {
-  font-family: "Titan One", cursive;
-  color: #fff;
-
-  -webkit-text-stroke: 1px #2d1b14;
-
-  text-shadow:
-    2px 2px 0 #2d1b14,
-    3px 3px 6px rgba(0, 0, 0, 0.15);
-
-  letter-spacing: 1px;
-}
-
+/* Marquee Animations */
 .marquee-track-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 25s linear infinite;
+  animation: marquee-left 28s linear infinite;
 }
 
 .marquee-track-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 25s linear infinite;
+  animation: marquee-right 30s linear infinite;
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+.marquee-group:hover .marquee-track-left,
+.marquee-group:hover .marquee-track-right {
+  animation-play-state: paused;
 }
 
 @keyframes marquee-left {
@@ -96,135 +130,56 @@
   }
 }
 
-.cold-title {
-  font-family: "Luckiest Guy", "Bungee", sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-
+/* Expressive Display Headlines */
+.cartoon-title {
+  font-family: "Luckiest Guy", cursive;
   color: #fff8ec;
   -webkit-text-stroke: 3px #3a2418;
+  text-shadow:
+    4px 4px 0 #3a2418,
+    6px 6px 10px rgba(58, 36, 24, 0.22);
+  letter-spacing: 2px;
+  line-height: 0.96;
+}
 
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+@media (max-width: 768px) {
+  .cartoon-title {
+    -webkit-text-stroke: 2px #3a2418;
+    text-shadow: 3px 3px 0 #3a2418;
+    letter-spacing: 1px;
+  }
+}
 
-  /* Helps keep the text centered */
+.cold-title {
+  font-family: "Luckiest Guy", cursive;
+  text-transform: uppercase;
+  color: #fff8ec;
+  -webkit-text-stroke: 3px #3a2418;
+  text-shadow: 5px 5px 0 #3a2418;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
   display: inline-block;
 }
 
-/* Tablet */
 @media (max-width: 1024px) {
   .cold-title {
     -webkit-text-stroke: 2.5px #3a2418;
-    letter-spacing: -0.03em;
+    text-shadow: 4px 4px 0 #3a2418;
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .cold-title {
     -webkit-text-stroke: 2px #3a2418;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    text-shadow: 3px 3px 0 #3a2418;
+    line-height: 0.98;
   }
 }
 
-/* Small Phones */
-@media (max-width: 480px) {
-  .cold-title {
-    -webkit-text-stroke: 1.5px #3a2418;
-    letter-spacing: -0.01em;
-    line-height: 1;
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
   }
-}
-
-@layer base {
-  html,
-  body,
-  #root {
-    @apply bg-[#FFF8EB];
-  }
-}
-
-
-
-@layer utilities {
-
-  .sticker {
-    border: 3px solid #000;
-    box-shadow: 6px 6px 0 #000;
-  }
-
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 2px #000;
-  }
-
-  .starburst {
-    clip-path: polygon(
-      50% 0%, 58% 9%, 69% 3%, 73% 15%, 85% 12%, 85% 25%, 97% 27%, 92% 38%,
-      100% 47%, 91% 55%, 97% 65%, 86% 70%, 88% 82%, 76% 82%, 74% 94%, 63% 89%,
-      56% 99%, 47% 92%, 38% 100%, 31% 89%, 20% 94%, 18% 82%, 6% 82%, 9% 70%,
-      -1% 65%, 6% 55%, 0% 45%, 9% 38%, 4% 27%, 15% 24%, 15% 12%, 27% 15%,
-      31% 3%, 42% 9%
-    );
-  }
-
-  .scallop {
-    clip-path: polygon(
-      100% 50%,90.6% 55.4%,98.3% 62.9%,87.9% 65.7%,
-      93.3% 75%,82.5% 75%,85.4% 85.4%,75% 82.5%,
-      75% 93.3%,65.7% 87.9%,62.9% 98.3%,55.4% 90.6%,
-      50% 100%,44.6% 90.6%,37.1% 98.3%,34.3% 87.9%,
-      25% 93.3%,25% 82.5%,14.6% 85.4%,17.5% 75%,
-      6.7% 75%,12.1% 65.7%,1.7% 62.9%,9.4% 55.4%,
-      0% 50%,9.4% 44.6%,1.7% 37.1%,12.1% 34.3%,
-      6.7% 25%,17.5% 25%,14.6% 14.6%,25% 17.5%,
-      25% 6.7%,34.3% 12.1%,37.1% 1.7%,44.6% 9.4%,
-      50% 0%,55.4% 9.4%,62.9% 1.7%,65.7% 12.1%,
-      75% 6.7%,75% 17.5%,85.4% 14.6%,82.5% 25%,
-      93.3% 25%,87.9% 34.3%,98.3% 37.1%,90.6% 44.6%
-    );
-  }
-
-  .pattern-arcs {
-    background-image:
-      repeating-radial-gradient(
-        circle at 20% 110%,
-        rgba(0,0,0,.12) 0 2px,
-        transparent 2px 22px
-      );
-  }
-
-  .pattern-rays {
-    background-image:
-      repeating-conic-gradient(
-        from 0deg at 50% 50%,
-        rgba(255,255,255,.28) 0deg 7deg,
-        transparent 7deg 14deg
-      );
-  }
-
-  .pattern-grid {
-    background-image:
-      repeating-linear-gradient(
-        to right,
-        rgba(0,0,0,.12) 0 2px,
-        transparent 2px 26px
-      ),
-      repeating-linear-gradient(
-        to bottom,
-        rgba(0,0,0,.12) 0 2px,
-        transparent 2px 26px
-      );
-  }
-
-  .pattern-stripes {
-    background-image:
-      repeating-linear-gradient(
-        -45deg,
-        rgba(255,255,255,.28) 0 8px,
-        transparent 8px 20px
-      );
-  }
-
 }

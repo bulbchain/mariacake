@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { flavors } from "../data/flavors";
 
 const CartContext = createContext();
-const STORAGE_KEY = "marias_cookie_house_cart_v1";
+const STORAGE_KEY = "monilas_cookies_cart_v1";
 
 function loadInitialCart() {
   try {

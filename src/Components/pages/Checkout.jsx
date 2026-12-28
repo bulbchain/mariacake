@@ -36,7 +36,7 @@ export default function Checkout() {
       .join("\n");
 
     return encodeURIComponent(
-      `🍪 *New Order — Maria's Cookie House*\n\n` +
+      `🍪 *New Order — Monila's Cookies*\n\n` +
         `*Customer Details:*\n` +
         `Name: ${form.name}\n` +
         `Phone: ${form.phone}\n` +

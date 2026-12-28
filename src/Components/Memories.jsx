@@ -20,7 +20,7 @@ export default function Memories() {
         <div className="overflow-hidden rounded-[28px] border-[4px] border-[#3A2418] bg-[#FFE8C2] shadow-[8px_8px_0_#3A2418]">
           <img
             src={HERO_MEDIA.lifestyle}
-            alt="Baker holding a warm wooden tray of freshly baked cookies inside Maria's Cookie House"
+            alt="Baker holding a warm wooden tray of freshly baked cookies inside Monila's Cookies"
             referrerPolicy="no-referrer"
             loading="lazy"
             className="aspect-[4/3] w-full object-cover"

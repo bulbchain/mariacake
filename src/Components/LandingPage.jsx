@@ -91,7 +91,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
             <div>
               <p className="font-['Luckiest_Guy'] text-2xl tracking-wider text-[#FACC15]">
-                Maria&apos;s
+                Monila&apos;s Cookies
               </p>
               <p className="mt-2 max-w-xs text-sm leading-6 text-[#FFF8EB]/75">
                 Small-batch cookie house baking thick, gooey happiness fresh
@@ -161,7 +161,7 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-10 border-t border-[#FFF8EB]/15 pt-6 text-center text-xs text-[#FFF8EB]/60">
-            &copy; {new Date().getFullYear()} Maria&apos;s Cookie House. All
+            &copy; {new Date().getFullYear()} Monila&apos;s Cookies. All
             rights reserved.
           </div>
         </div>

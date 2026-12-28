@@ -16,7 +16,7 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-[#3A2418]">
-              <span>Maria&apos;s Cookie House</span>
+              <span>Monila&apos;s Cookies</span>
               <span aria-hidden="true">·</span>
               <span>Baked after you order</span>
             </p>

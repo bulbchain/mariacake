@@ -66,7 +66,7 @@ export default function Header() {
           to="/"
           className="whitespace-nowrap shrink-0 font-['Luckiest_Guy'] text-2xl tracking-wider text-[#3A2418] transition-transform hover:scale-[1.03] md:text-3xl"
         >
-          Maria&apos;s
+          Monila&apos;s Cookies
         </Link>
 
         {/* Zone 2: Clean single-line Navigation */}
